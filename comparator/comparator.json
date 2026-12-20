@@ -1,0 +1,30 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "KronheimerMrowkaFloerComparison",
+  "definition_names": [],
+  "theorem_names": [
+    "KronheimerMrowkaFloerComparison.core_laurent_cancellation_and_ss_collapse",
+    "KronheimerMrowkaFloerComparison.core_homological_vanishing_suite",
+    "KronheimerMrowkaFloerComparison.core_exact_triangle_and_linear_slope",
+    "KronheimerMrowkaFloerComparison.core_admissibility_and_winding_separation",
+    "KronheimerMrowkaFloerComparison.core_sign_gauge_and_triangular_chain_iso",
+    "KronheimerMrowkaFloerComparison.core_rem_5_4_obstructions",
+    "KronheimerMrowkaFloerComparison.lem_2_1_alex_graded_knot",
+    "KronheimerMrowkaFloerComparison.lem_2_2_handlebody_to_seifert",
+    "KronheimerMrowkaFloerComparison.thm_2_3_handlebody_base_case",
+    "KronheimerMrowkaFloerComparison.lem_3_1_connected_reduction",
+    "KronheimerMrowkaFloerComparison.lem_3_2_vertical_drilling",
+    "KronheimerMrowkaFloerComparison.lem_3_3_shi_slope",
+    "KronheimerMrowkaFloerComparison.thm_4_1_sfh_slope",
+    "KronheimerMrowkaFloerComparison.thm_5_1_main_sutured_comparison",
+    "KronheimerMrowkaFloerComparison.cor_5_2_qhs3_comparison",
+    "KronheimerMrowkaFloerComparison.cor_5_3_knots_qhs3_comparison",
+    "KronheimerMrowkaFloerComparison.nonvacuity_interface_models"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

@@ -25,6 +25,7 @@
 
 \numberwithin{equation}{section}
 \raggedbottom
+\dimen\footins=9.2in
 
 \DeclareMathOperator{\SHI}{SHI}
 \DeclareMathOperator{\SFH}{SFH}
@@ -53,14 +54,15 @@
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
-We prove that framed instanton homology and hat Heegaard Floer homology over the complex numbers are isomorphic as vector spaces for every closed connected oriented rational homology three-sphere, settling the Kronheimer--Mrowka rank conjecture over $\mathbb{C}$ in this setting. In particular, the two definitions of an L-space over the complex numbers coincide. More generally, for every nonempty balanced sutured three-manifold with vanishing second integral homology, we prove that sutured instanton homology and sutured Heegaard Floer homology over the complex numbers have equal dimension; this includes the knot homologies of every knot in every rational homology three-sphere. The comparison is noncanonical. We reduce the sutured statement to the Alexander-graded comparison for knots in the three-sphere by combining drilling along vertical arcs, large twists of the sutures, and a stabilized partial open book on the complementary handlebody.\footnotemark[2]\textsuperscript{,}\footnotemark[3]
+We prove that framed instanton homology and hat Heegaard Floer homology over the complex numbers are isomorphic as vector spaces for every closed connected oriented rational homology three-sphere, settling the Kronheimer--Mrowka rank conjecture over $\mathbb{C}$ in this setting. In particular, the two definitions of an L-space over the complex numbers coincide. More generally, for every nonempty balanced sutured three-manifold with vanishing second integral homology, we prove that sutured instanton homology and sutured Heegaard Floer homology over the complex numbers have equal dimension; this includes the knot homologies of every knot in every rational homology three-sphere. The comparison is noncanonical. We reduce the sutured statement to the Alexander-graded comparison for knots in the three-sphere by combining drilling along vertical arcs, large twists of the sutures, and a stabilized partial open book on the complementary handlebody.\footnotemark[3] To the extent permitted by Mathlib, these results are verified in Lean.\footnotemark[2]
 \end{abstract}
 \footnotetext[1]{Public chronology (all times UTC; \href{https://github.com/david44hello/paper_kronheimer-mrowka-instanton-heegaard-floer/tree/main/timestamps}{timestamp proofs} on GitHub):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
 \item \textbf{2026-12-20, 12:05 UTC} --- v1 (GitHub): Full PDF and \LaTeX{} source posted publicly (\url{https://github.com/david44hello/paper_kronheimer-mrowka-instanton-heegaard-floer/tree/v1}).
 \item \textbf{2026-12-20, 12:05 UTC} --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25449963}{doi:10.5281/zenodo.25449963} (latest version at \href{https://doi.org/10.5281/zenodo.25449962}{doi:10.5281/zenodo.25449962}).
+\item \textbf{2026-12-20, 15:26 UTC} --- v2 (this version; Zenodo draft reserved; verified Lean~4 formalization added, mathematics unchanged): Registered \href{https://doi.org/10.5281/zenodo.25455603}{doi:10.5281/zenodo.25455603} and GitHub \url{https://github.com/david44hello/paper_kronheimer-mrowka-instanton-heegaard-floer/tree/v2}
 \end{itemize}}
-\footnotetext[2]{Lean formalization forthcoming.}
+\footnotetext[2]{To the extent permitted by Mathlib, these results are verified in Lean~4, checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; the exact scope is described next. Zero custom axioms; Lean source: \url{https://github.com/david44hello/paper_kronheimer-mrowka-instanton-heegaard-floer/tree/v2/lean} --- Details: all 17 mapped targets (6 unconditional algebraic, homological, winding-separation, sign-gauge, and triangular-matrix cores; 10 conditional numbered deductions covering Theorems~\ref{thm:handlebody}, \ref{thm:sfh-slope}, and~\ref{thm:main-sutured}, Corollaries~\ref{cor:qhs3} and~\ref{cor:knots-qhs3}, and Lemmas~\ref{lem:alex-graded-knot}--\ref{lem:shi-slope}; and 1 interface consistency witness) are verified in Lean~4. The ten deductions take as explicit hypotheses in \texttt{FloerInterface.lean} the cited Floer results and the following 3-manifold, contact-topology, and symplectic-Floer constructions unavailable in Mathlib~v4.35.0 (embedded contact-handle transfer and Seifert complement identification, embedded-disk placement in Lemma~\ref{lem:connected-reduction}, simultaneous collar isotopy and handle excision, subordinate-triple bridges, graded polygon identity, full paired boundary, product-Spin signs, and signed diagonal continuation); for Remark~\ref{rem:scope}, only the arithmetic and slope witnesses are formalized.}
 \footnotetext[3]{Polished version of paper forthcoming.}
 
 \section{Introduction}\label{sec:intro}
