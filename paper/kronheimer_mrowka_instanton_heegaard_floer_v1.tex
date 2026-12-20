@@ -1,0 +1,591 @@
+\documentclass[11pt,letterpaper,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\hypersetup{
+  pdftitle={Kronheimer-Mrowka's Rank Conjecture Settled for All Rational Homology 3-Spheres and Their Knots},
+  pdfauthor={Dave Goel}
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+\raggedbottom
+
+\DeclareMathOperator{\SHI}{SHI}
+\DeclareMathOperator{\SFH}{SFH}
+\DeclareMathOperator{\SFC}{SFC}
+\DeclareMathOperator{\KHI}{KHI}
+\DeclareMathOperator{\HFhat}{\widehat{HF}}
+\DeclareMathOperator{\HFKhat}{\widehat{HFK}}
+\DeclareMathOperator{\Spinc}{Spin^c}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\interior}{int}
+
+\title[Kronheimer--Mrowka's Rank Conjecture for Rational Homology 3-Spheres]{Kronheimer--Mrowka's Rank Conjecture Settled for All Rational Homology 3-Spheres and Their Knots}
+\author{Dave Goel}
+\subjclass[2020]{Primary 57K18; Secondary 57K10, 57K33, 57R58}
+\keywords{sutured instanton homology, sutured Heegaard Floer homology, framed instanton homology, rational homology three-spheres, L-spaces, Kronheimer--Mrowka conjecture}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25449963}{First version: December 20, 2026.}\footnotemark[1]\quad This version: December 20, 2026.
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We prove that framed instanton homology and hat Heegaard Floer homology over the complex numbers are isomorphic as vector spaces for every closed connected oriented rational homology three-sphere, settling the Kronheimer--Mrowka rank conjecture over $\mathbb{C}$ in this setting. In particular, the two definitions of an L-space over the complex numbers coincide. More generally, for every nonempty balanced sutured three-manifold with vanishing second integral homology, we prove that sutured instanton homology and sutured Heegaard Floer homology over the complex numbers have equal dimension; this includes the knot homologies of every knot in every rational homology three-sphere. The comparison is noncanonical. We reduce the sutured statement to the Alexander-graded comparison for knots in the three-sphere by combining drilling along vertical arcs, large twists of the sutures, and a stabilized partial open book on the complementary handlebody.\footnotemark[2]\textsuperscript{,}\footnotemark[3]
+\end{abstract}
+\footnotetext[1]{Public chronology (all times UTC; \href{https://github.com/david44hello/paper_kronheimer-mrowka-instanton-heegaard-floer/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
+\item \textbf{2026-12-20, 12:05 UTC} --- v1 (GitHub): Full PDF and \LaTeX{} source posted publicly (\url{https://github.com/david44hello/paper_kronheimer-mrowka-instanton-heegaard-floer/tree/v1}).
+\item \textbf{2026-12-20, 12:05 UTC} --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25449963}{doi:10.5281/zenodo.25449963} (latest version at \href{https://doi.org/10.5281/zenodo.25449962}{doi:10.5281/zenodo.25449962}).
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\footnotetext[3]{Polished version of paper forthcoming.}
+
+\section{Introduction}\label{sec:intro}
+
+In their foundational paper on knots, sutures, and excision, Kronheimer and Mrowka \cite[Conjecture~7.24]{KM10b} conjectured that sutured instanton homology $\SHI(M,\gamma)$ and sutured Heegaard Floer homology $\SFH(M,\gamma;\mathbb{C})$ over the complex numbers are isomorphic for every balanced sutured three-manifold $(M,\gamma)$, encompassing framed instanton homology $I^\#(Y;\mathbb{C})$ versus $\HFhat(Y;\mathbb{C})$ for closed oriented three-manifolds and instanton knot homology $\KHI(Y,K)$ versus $\HFKhat(Y,K;\mathbb{C})$ for knots \cite[Conjecture~7.25]{KM10b}. Very recently, Baldwin, Li, Sivek, and Ye \cite{BLSY26} constructed a differential on the sutured Floer chain complex computing $\SHI(M,\gamma)$ whenever $H_2(M;\mathbb{Z})=0$, yielding an Alexander-graded spectral sequence for knots in $S^3$ after stabilization, and Jia \cite{Jia26} resolved the sign ambiguity on nice diagrams to produce a spectral sequence $\SFH(M,\gamma;\mathbb{C})\Longrightarrow \operatorname{gr}^F \SHI(M,\gamma)$ for all $H_2$-acyclic balanced sutured three-manifolds and proved its collapse at $E^2$ for knots in $S^3$.
+
+In this paper we settle Kronheimer and Mrowka's complex rank comparison for all nonempty balanced sutured three-manifolds with vanishing second integral homology, and hence for every closed oriented rational homology three-sphere and every knot therein:
+\begin{itemize}
+\item For every nonempty balanced sutured three-manifold $(M,\gamma)$ with $H_2(M;\mathbb{Z})=0$, there is a noncanonical isomorphism of complex vector spaces $\SHI(M,\gamma)\cong\SFH(M,\gamma;\mathbb{C})$ (Theorem~\ref{thm:main-sutured}), proving that the spectral sequence of \cite[Corollary~1.2]{Jia26} collapses at the $E^2$ page in every such case.
+\item For every closed connected oriented rational homology three-sphere $Y$, framed instanton homology and hat Heegaard Floer homology over $\mathbb{C}$ are noncanonically isomorphic: $I^\#(Y;\mathbb{C})\cong\HFhat(Y;\mathbb{C})$ (Corollary~\ref{cor:qhs3}). In particular, $Y$ is an instanton L-space if and only if $Y$ is a Heegaard Floer L-space over $\mathbb{C}$.
+\item For every knot $K$ in every closed connected oriented rational homology three-sphere $Y$, instanton knot homology and hat knot Floer homology over $\mathbb{C}$ are noncanonically isomorphic: $\KHI(Y,K)\cong\HFKhat(Y,K;\mathbb{C})$ (Corollary~\ref{cor:knots-qhs3}).
+\end{itemize}
+
+\subsection*{Overview of the proof}
+Write $i(M,\gamma)=\dim_{\mathbb{C}}\SHI(M,\gamma)$ and $h(M,\gamma)=\dim_{\mathbb{C}}\SFH(M,\gamma;\mathbb{C})$. The proof proceeds in three modular steps.
+
+First, in Section~\ref{sec:handlebody} we establish the handlebody base case $i(H,\gamma)=h(H,\gamma)$ for every connected balanced sutured handlebody $(H,\gamma)$ (Theorem~\ref{thm:handlebody}). Embedding $H$ standardly in $S^3$, we equip the complementary handlebody $(H_2,-\gamma)$ with a compatible partial open book decomposition $(S,P,h)$ \cite{HKM09,EO08,BS16b}, positively stabilize along arcs joining distinct boundary components \cite[Definition~1.10 and Lemma~1.11]{EO08} until $\partial S^*$ is a single knot $K\subset S^3$, and transfer the contact $2$-handles of the partial open book \cite[\S4.2]{JZ20} across to $(H,\gamma)$ as dual contact $1$-handles. Both $\SHI$ and $\SFH(\cdot;\mathbb{C})$ are invariant under contact $1$-handle attachment \cite{BS16b,Juh06}, leaving the Seifert surface complement $S^3(\Sigma)$ of $K=\partial\Sigma\subset S^3$. Surface decomposition formulas in both theories \cite{Juh08,KM10a,LY24,LY22,BLSY26} identify $\SHI(S^3(\Sigma))$ and $\SFH(S^3(\Sigma);\mathbb{C})$ with the Alexander grading $g(\Sigma)$ summands of $\KHI(K)$ and $\HFKhat(S^3,K;\mathbb{C})$ uniformly for all $g(\Sigma)\ge 0$, where combining \cite[Theorem~1.6]{BLSY26} and \cite[Theorem~1.3]{Jia26} gives Alexander-graded equality (Lemma~\ref{lem:alex-graded-knot}).
+
+Second, in Section~\ref{sec:drilling} we reduce arbitrary nonempty balanced sutured three-manifolds with $H_2(M;\mathbb{Z})=0$ to handlebodies by attaching contact $1$-handles along a spanning tree of components (Lemma~\ref{lem:connected-reduction}) and then drilling a finite disjoint vertical tangle $T=a_1\cup\dots\cup a_m$ (Lemma~\ref{lem:vertical-drilling}). Because $H_2=0$ is inherited at every step, Poincar\'e--Lefschetz duality over $\mathbb{Q}$ makes every drilled arc rationally null-homologous relative to the boundary. Applying the single-arc banded twist construction of Li and Ye \cite[\S3.1, Lemmas~3.6 and~3.8]{LY24} (rooted in \cite[Lemmas~3.21 and~3.22]{LY22}) gives the exact instanton large-twist slope $\lim_{n\to\infty} i(-M_a,-\Gamma_n)/n = i(-M,-\gamma)$ (Lemma~\ref{lem:shi-slope}).
+
+Third, in Section~\ref{sec:winding} we prove the matching characteristic-zero slope formula $h(M_a,\Gamma_n) = n\,h(M,\gamma) + O(1)$ for signed sutured Floer homology over $\mathbb{C}$ in either twist direction (Theorem~\ref{thm:sfh-slope}). Because the sutured Heegaard Floer surgery treatment in \cite[\S4]{LY24} works over $\mathbb{F}_2$, we avoid bypass exact triangles and closures altogether and work directly with the signed triangle product \cite{AM25,Juh16} in a fixed sutured Heegaard triple subordinate to the surgery-dual knot $J$ in $N$ (obtained from $(M,\gamma)$ by one contact $1$-handle). A proper disk in $N$ meeting $J$ once forces $\mu$ and $\lambda$ to be independent over $\mathbb{Q}$ modulo the remaining attaching curves, yielding admissibility of the triple immediately and splitting $n-O(1)$ interior winding layers as full direct summands isomorphic in homology to the corresponding summands of $(N,\delta)$ via an area-filtered triangular product matrix with diagonal units $\pm 1$, justified by oriented product Spin structures and continuation from the split limit.
+
+In Section~\ref{sec:main-proof} we assemble the induction on the number of drilled vertical arcs, deduce Corollaries~\ref{cor:qhs3} and~\ref{cor:knots-qhs3}, and discuss the limitations of the argument when $H_2(M;\mathbb{Z})\neq 0$ (Remark~\ref{rem:scope}).
+
+\section{The Handlebody Base Case}\label{sec:handlebody}
+
+In this section we establish the complex dimension comparison between sutured instanton homology and sutured Heegaard Floer homology for every connected balanced sutured handlebody.
+
+\begin{lemma}[Alexander-graded equality for knots in $S^3$]\label{lem:alex-graded-knot}
+For every knot $K \subset S^3$ and every integer $s \in \mathbb{Z}$,
+\begin{equation}\label{eq:alex-graded-knot}
+\dim_{\mathbb{C}} \KHI(K, s) = \dim_{\mathbb{C}} \HFKhat(S^3, K, s; \mathbb{C}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \cite[Theorem~1.6]{BLSY26}, for every sufficiently large integer $n$ there is a spectral sequence over $\mathbb{C}$ preserving the Alexander grading,
+\[
+\HFKhat(S^3, K; \mathbb{C}) \otimes W^{\otimes n} \Longrightarrow \KHI(K) \otimes W^{\otimes n},
+\]
+where $W = \mathbb{C}_{(0,0)} \oplus \mathbb{C}_{(-1,-1)}$ has one summand in Alexander grading $0$ and one in Alexander grading $-1$ \cite[(1.12)--(1.13)]{BLSY26}. (For knots in $S^3$ there is a unique weak equivalence class of sign assignments, as noted in the proof of \cite[Theorem~1.6]{BLSY26}, so the Alexander-graded complex dimensions of $\HFKhat(S^3, K; \mathbb{C})$ are independent of the coherent orientation convention.) By \cite[Theorem~1.3]{Jia26}, the total complex dimensions agree:
+\[
+\dim_{\mathbb{C}} \KHI(K) = \dim_{\mathbb{C}} \HFKhat(S^3, K; \mathbb{C}).
+\]
+Consequently, the source and target of the stabilized spectral sequence have the same finite total dimension $2^n \dim_{\mathbb{C}} \KHI(K)$, so every higher differential vanishes and the spectral sequence collapses to an Alexander-graded isomorphism
+\[
+\HFKhat(S^3, K; \mathbb{C}) \otimes W^{\otimes n} \cong \KHI(K) \otimes W^{\otimes n}.
+\]
+Taking Alexander-graded Poincar\'e polynomials in $\mathbb{Z}[t^{\pm 1}]$ gives
+\[
+(1 + t^{-1})^n \sum_{s \in \mathbb{Z}} \bigl(\dim_{\mathbb{C}} \HFKhat(S^3, K, s; \mathbb{C})\bigr)\, t^s
+= (1 + t^{-1})^n \sum_{s \in \mathbb{Z}} \bigl(\dim_{\mathbb{C}} \KHI(K, s)\bigr)\, t^s.
+\]
+Since $\mathbb{Z}[t^{\pm 1}]$ is an integral domain and $(1 + t^{-1})^n \neq 0$, canceling $(1 + t^{-1})^n$ yields \eqref{eq:alex-graded-knot} for every $s \in \mathbb{Z}$ (as explicitly noted in \cite[\S1 and \S16.5, p.~88]{Jia26}).
+\end{proof}
+
+\begin{lemma}[Reducing a balanced sutured handlebody to a Seifert surface complement]\label{lem:handlebody-to-seifert}
+Let $(H, \gamma)$ be a connected balanced sutured handlebody. Then there exist a knot $K \subset S^3$, a compact connected oriented Seifert surface $\Sigma \subset S^3$ with $\partial \Sigma = K$, and a finite collection of pairwise disjoint contact $1$-handles attached to $(H, \gamma)$ whose result is diffeomorphic as a balanced sutured manifold to the Seifert surface complement $S^3(\Sigma) = (S^3 \setminus \interior(\Sigma \times [-1,1]),\, \partial \Sigma \times \{0\})$. In particular,
+\begin{equation}\label{eq:handlebody-transfer-inv}
+\dim_{\mathbb{C}} \SHI(H, \gamma) = \dim_{\mathbb{C}} \SHI(S^3(\Sigma))
+\qquad\text{and}\qquad
+\dim_{\mathbb{C}} \SFH(H, \gamma; \mathbb{C}) = \dim_{\mathbb{C}} \SFH(S^3(\Sigma); \mathbb{C}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $g_H \ge 0$ be the genus of the handlebody $H$. Embed $H$ as a standard (unknotted) genus-$g_H$ handlebody $H_1 \subset S^3$ so that its closed complement $H_2 := S^3 \setminus \interior(H_1)$ is also a compact connected oriented handlebody of genus $g_H$ with oriented boundary $\partial H_2 = -\partial H_1$. Equip $H_2$ with the reversed suture $-\gamma \subset \partial H_2$. Because both the boundary orientation and the suture orientation are reversed, the positive and negative boundary regions of $(H_2, -\gamma)$ are the same underlying subsurfaces with reversed orientations: $R_+(-\gamma) = -R_+(\gamma)$ (whose orientation agrees with $\partial H_2 = -\partial H_1$ and whose oriented boundary is $\partial(-R_+(\gamma)) = -\gamma$) and $R_-(-\gamma) = -R_-(\gamma)$. Since $(H_1, \gamma)$ is balanced and $\partial H_2$ is connected, we have $\chi(R_+(-\gamma)) = \chi(R_-(-\gamma))$ and $-\gamma \neq \emptyset$, so $(H_2, -\gamma)$ is a connected balanced sutured manifold.
+
+By \cite[\S1]{EO08} (see also \cite[Theorem~1.1]{HKM09} and \cite[Theorem~2.22]{BS16b}), $(H_2, -\gamma)$ admits a cooriented contact structure $\xi_2$ with convex boundary whose dividing set is isotopic to $-\gamma$, and $(H_2, -\gamma, \xi_2)$ admits a compatible partial open book decomposition $(S, P, h)$ whose page $S$ is a compact connected oriented surface with $\partial S \neq \emptyset$.
+
+We first arrange that $\partial S$ is connected without changing $(H_2, -\gamma)$. At any stage where $|\pi_0(\partial S)| = m > 1$, first choose a basis of pairwise disjoint properly embedded arcs in $P$ whose complement in $S$ deformation retracts onto $S \setminus P$, and replace $P$ by the union of thin disjoint rectangular neighborhoods of these basis arcs (restricting $h$ accordingly, which preserves the associated sutured manifold reconstructed from the same attaching curves \cite[(2)--(3)]{BS16b}); this leaves nonempty gaps of $\partial S \setminus P$ on every boundary component of $S$ (matching \cite[Definition~4.6]{JZ20}). Now choose a properly embedded arc $s \subset S$ whose two endpoints lie in $\partial S \setminus P$ on distinct components of $\partial S$, and form the positive stabilization $(S', P', h')$ of $(S, P, h)$ along $s$ in the sense of \cite[Definition~1.10]{EO08} (equivalently \cite[Definition~2.24]{BS16b}): $S'$ is obtained by attaching an oriented $2$-dimensional $1$-handle $B$ to $S$ along $\partial s$, $P' := P \cup B$, and $h' := D_\sigma \circ \widetilde{h}$, where $\widetilde{h}$ extends $h$ by the identity on $B$ and $D_\sigma$ is the right-handed Dehn twist along the closed curve $\sigma$ formed by $s$ and the core of $B$. Because $\partial s$ joins two distinct components of $\partial S$, attaching the oriented band $B$ preserves connectedness and orientability of the page while reducing $|\pi_0(\partial S)|$ by $1$. By \cite[Lemma~1.11]{EO08} (and \cite[(8)]{BS16b}), the balanced sutured manifold and compatible contact structure associated to $(S', P', h')$ remain isomorphic to $(H_2, -\gamma, \xi_2)$. Repeating this operation $m - 1$ times yields a partial open book decomposition $(S^*, P^*, h^*)$ of $(H_2, -\gamma, \xi_2)$ whose page $S^*$ is compact, connected, and oriented, with connected boundary $|\pi_0(\partial S^*)| = 1$ and nonempty $\partial S^* \setminus P^*$.
+
+Now choose a basis of pairwise disjoint properly embedded arcs $c = \{c_1, \dots, c_r\}$ in $P^*$ with endpoints on $\partial P^* \cap \partial S^*$ such that $S^* \setminus \bigcup_{i=1}^r c_i$ deformation retracts onto $S^* \setminus P^*$ (thinning $P^*$ once more if needed). By \cite[\S\S4.1--4.2]{JZ20} (compare \cite[\S2.3]{BS16b}), the balanced sutured manifold $(H_2, -\gamma)$ is obtained from the product sutured handlebody
+\[
+U_1 := \bigl((S^* \times [-1,1]) / {\sim},\; \partial S^* \times \{0\}\bigr),
+\]
+where $(x, t) \sim (x, t')$ for all $x \in \partial S^*$ and $t, t' \in [-1,1]$, by attaching $r$ pairwise disjoint contact $2$-handles $h_1, \dots, h_r$ ($h_i \cong D^2 \times [-1,1]$) along the pairwise disjoint simple closed curves
+\[
+l_i := (c_i \times \{1\}) \cup (h^*(c_i) \times \{-1\}) \subset \partial U_1,
+\]
+each of which intersects the dividing set $\partial S^* \times \{0\}$ transversely in exactly two points. Explicitly, in the decomposition $H_2 = U_1 \cup h_1 \cup \dots \cup h_r$, each handle $h_i \cong D^2 \times [-1,1]$ meets $U_1$ along the attaching annulus $\partial D^2 \times [-1,1]$ (whose suture consists of two cocore arcs) and meets $\partial H_2 = -\partial H_1$ along the two disjoint free disks $D_i^\pm := D^2 \times \{\pm 1\}$, each intersecting the suture $-\gamma$ in a single properly embedded arc (see \cite[\S3.3, Fig.~3]{BS16b}).
+
+Inside $S^3$, transfer the $r$ pairwise disjoint $3$-balls $h_1, \dots, h_r$ from $H_2$ into $H_1$, setting
+\[
+H_1' := H_1 \cup h_1 \cup \dots \cup h_r = S^3 \setminus \interior(U_1),
+\]
+with boundary suture $\gamma' := -\partial S^* \times \{0\} \subset \partial H_1' = -\partial U_1$. Viewed from $H_1$, each $h_i \cong D^2 \times [-1,1]$ is attached to $\partial H_1$ along the two disjoint disks $D_i^\pm \subset \partial H_1$, each intersecting $\gamma$ in a single properly embedded arc, while the remaining boundary annulus $\partial D^2 \times [-1,1]$ carries two longitudinal suture arcs connecting the endpoints of $\gamma \cap D_i^-$ to those of $\gamma \cap D_i^+$. After corner rounding, $(H_1', \gamma')$ is therefore obtained from $(H_1, \gamma)$ by attaching $r$ pairwise disjoint contact $1$-handles \cite[\S3.2, Fig.~2]{BS16b}. Conversely, $(H_1, \gamma)$ is obtained from $(H_1', \gamma')$ by performing sutured manifold decomposition along the $r$ pairwise disjoint product disks $D_i^{\mathrm{prod}} := D^2 \times \{0\} \subset h_i$, whose boundaries $\partial D_i^{\mathrm{prod}} = \partial D^2 \times \{0\}$ each intersect $\gamma'$ transversely in two points.
+
+Set $\Sigma := -S^* \times \{0\} \subset S^3$ and $K := \partial \Sigma = -\partial S^* \times \{0\} \subset S^3$. Since $S^*$ is compact, connected, and oriented with connected boundary, $\Sigma$ is a Seifert surface for the knot $K \subset S^3$. Reversing both the orientation of $S^*$ and the interval coordinate $t \mapsto -t$ gives an orientation-preserving identification of $U_1$ with the thickened Seifert surface $(\Sigma \times [-1,1]) / {\sim}$, whose boundary orientation is opposite to that of $\partial H_1'$. Thus $(H_1', \gamma')$ is diffeomorphic as a balanced sutured manifold to $S^3(\Sigma) = (S^3 \setminus \interior(\Sigma \times [-1,1]),\, \partial \Sigma \times \{0\})$ (with $R_+(\gamma') = \Sigma \times \{-1\}$ and $R_-(\gamma') = \Sigma \times \{1\}$).
+
+Finally, we verify \eqref{eq:handlebody-transfer-inv}. On the instanton side, reversing orientations commutes with contact $1$-handle attachment, so $(-H_1', -\gamma')$ is obtained from $(-H_1, -\gamma)$ by attaching $r$ contact $1$-handles; by \cite[\S3.2, Definition~3.2]{BS16b}, each contact $1$-handle attachment leaves the marked odd closure unchanged and therefore induces an isomorphism of complex vector spaces $\SHI(H_1, \gamma) \cong \SHI(H_1', \gamma')$. On the Heegaard Floer side, decomposing $(H_1', \gamma')$ along the $r$ product disks $D_1^{\mathrm{prod}}, \dots, D_r^{\mathrm{prod}}$ preserves sutured Floer homology over $\mathbb{Z}$ by \cite[Lemma~9.13]{Juh06} (whose cut arcs lie in regions meeting the surface boundary, hence carrying multiplicity zero in every disk domain, so the chain isomorphism holds with signs over $\mathbb{Z}$), giving $\SFH(H_1, \gamma; \mathbb{Z}) \cong \SFH(H_1', \gamma'; \mathbb{Z})$ and hence $\SFH(H_1, \gamma; \mathbb{C}) \cong \SFH(H_1', \gamma'; \mathbb{C})$ by the universal coefficient theorem. Since $(H_1', \gamma') \cong S^3(\Sigma)$, this proves \eqref{eq:handlebody-transfer-inv}.
+\end{proof}
+
+\begin{theorem}[Handlebody base case]\label{thm:handlebody}
+For every connected balanced sutured handlebody $(H, \gamma)$,
+\begin{equation}\label{eq:handlebody-base}
+\dim_{\mathbb{C}} \SHI(H, \gamma) = \dim_{\mathbb{C}} \SFH(H, \gamma; \mathbb{C}).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Apply Lemma~\ref{lem:handlebody-to-seifert} to obtain a knot $K \subset S^3$ and a compact connected oriented Seifert surface $\Sigma \subset S^3$ with $\partial \Sigma = K$ satisfying \eqref{eq:handlebody-transfer-inv}. Let $g := g(\Sigma) \ge 0$ denote the genus of $\Sigma$.
+
+Consider the strongly balanced sutured knot exterior $S^3(K) = (S^3 \setminus \interior(N(K)),\, \gamma_\mu)$, where $\gamma_\mu$ consists of two oppositely oriented meridians of $K$. The intersection $\Sigma_K := \Sigma \cap S^3(K)$ is a properly embedded admissible surface in $S^3(K)$ with connected longitudinal boundary intersecting $\gamma_\mu$ transversely in two points ($n = \frac{1}{2}|\partial \Sigma_K \cap \gamma_\mu| = 1$) and Euler characteristic $\chi(\Sigma_K) = 1 - 2g$, so that
+\[
+\frac{1}{2}\bigl(n - \chi(\Sigma_K)\bigr) = g
+\]
+(equivalently, $c(\Sigma_K) = 2g$ in the doubled normalization of \cite[Definition~2.11 and Lemma~2.13]{BLSY26}, where grading $2s$ corresponds to the Alexander grading $s$ of \cite[Definition~2.5]{KM10a} and \cite[Theorem~2.21]{LY22}). Because any two Seifert surfaces of $K \subset S^3$ have no closed components, represent the same relative homology class in $H_2(S^3(K), \partial S^3(K); \mathbb{Z})$, and may be isotoped to coincide in a product collar of the longitudinal boundary curve on $\partial S^3(K)$ (giving zero relative rotation number, cf.\ \cite[p.~27]{Juh08}), \cite[Lemma~2.13(3)]{BLSY26} ensures that the $\Sigma_K$-grading on $\SHI(S^3(K)) = \KHI(K)$ agrees with the standard Alexander grading $\KHI(K, s)$ for every $s \in \mathbb{Z}$ (regardless of whether $\Sigma$ has minimal genus or whether $g = 0$).
+
+Sutured manifold decomposition of $S^3(K)$ along $\Sigma_K$ produces $S^3(\Sigma)$. On the instanton side, \cite[Theorem~2.4(2)]{LY24} (see also \cite[Theorem~2.21(2)]{LY22} and \cite[Lemma~2.13(6)]{BLSY26}) yields an isomorphism of complex vector spaces
+\begin{equation}\label{eq:shi-top-alex}
+\SHI(S^3(\Sigma)) \cong \SHI(S^3(K), \Sigma_K, g) = \KHI(K, g).
+\end{equation}
+On the Heegaard Floer side, \cite[Theorem~1.5]{Juh08} (applied to the Seifert surface $\Sigma$ without any minimality assumption, stated over $\mathbb{Z}$ and hence holding over $\mathbb{C}$ by the universal coefficient theorem) gives
+\begin{equation}\label{eq:sfh-top-alex}
+\SFH(S^3(\Sigma); \mathbb{C}) \cong \HFKhat(S^3, K, g; \mathbb{C}).
+\end{equation}
+Combining \eqref{eq:handlebody-transfer-inv}, \eqref{eq:shi-top-alex}, Lemma~\ref{lem:alex-graded-knot} at $s = g$, and \eqref{eq:sfh-top-alex}, we conclude that
+\begin{align*}
+\dim_{\mathbb{C}} \SHI(H, \gamma)
+&= \dim_{\mathbb{C}} \SHI(S^3(\Sigma))
+ = \dim_{\mathbb{C}} \KHI(K, g) \\
+&= \dim_{\mathbb{C}} \HFKhat(S^3, K, g; \mathbb{C})
+ = \dim_{\mathbb{C}} \SFH(S^3(\Sigma); \mathbb{C})
+ = \dim_{\mathbb{C}} \SFH(H, \gamma; \mathbb{C}).
+\qedhere
+\end{align*}
+\end{proof}
+
+\section{Vertical-Arc Drilling and the Instanton Large-Twist Limit}\label{sec:drilling}
+
+Throughout the remainder of the paper we follow the conventions of \cite[Definition~2.2]{Juh06}, \cite[\S7.4]{KM10b}, and \cite[Definition~2.1]{BLSY26}: a \emph{balanced sutured three-manifold} $(M,\gamma)$ is a nonempty compact oriented three-manifold with nonempty boundary on every component, no closed components, sutures $\gamma\subset\partial M$ meeting every component of $\partial M$, and $\chi(R_+(\gamma))=\chi(R_-(\gamma))$. Write
+\[
+  i(M,\gamma)=\dim_{\mathbb{C}}\SHI(M,\gamma),
+  \qquad
+  h(M,\gamma)=\dim_{\mathbb{C}}\SFH(M,\gamma;\mathbb{C}).
+\]
+
+\begin{lemma}[Reduction to connected balanced sutured three-manifolds]\label{lem:connected-reduction}
+Let $(M,\gamma)$ be a nonempty balanced sutured three-manifold with $c=|\pi_0(M)|\ge 1$ connected components and $H_2(M;\mathbb{Z})=0$. Attaching $c-1$ pairwise disjoint contact $1$-handles along a spanning tree of $\pi_0(M)$ yields a connected balanced sutured three-manifold $(M',\gamma')$ satisfying
+\[
+  H_2(M';\mathbb{Z})=0,
+  \qquad
+  i(M',\gamma')=i(M,\gamma),
+  \qquad
+  h(M',\gamma')=h(M,\gamma).
+\]
+\end{lemma}
+
+\begin{proof}
+Each component of $M$ has nonempty boundary meeting $\gamma$ nontrivially, so we may pick $c-1$ disjoint pairs of disks $(D_r^-,D_r^+)$ on $\partial M$, each intersecting $\gamma$ in a single properly embedded arc, whose endpoints connect the $c$ components of $M$ in a tree. Attaching a contact $1$-handle along each pair $(D_r^-,D_r^+)$ decreases both $\chi(R_+)$ and $\chi(R_-)$ by $1$ per handle, producing a connected balanced sutured three-manifold $(M',\gamma')$ whose underlying three-manifold is the boundary connected sum of the components of $M$; hence $H_2(M';\mathbb{Z})\cong H_2(M;\mathbb{Z})=0$. Conversely, $(M,\gamma)$ is obtained from $(M',\gamma')$ by decomposing along the $c-1$ pairwise disjoint cocore product disks. By \cite[Definition~3.2]{BS16b} (see also \cite[(2.8)]{BLSY26}) on the instanton side and \cite[Lemma~9.13]{Juh06} (over $\mathbb{Z}$, tensored with $\mathbb{C}$; note that if any component of $M$ is individually unbalanced, \cite[Proposition~2.9]{Juh06} gives unequal counts of attaching curves on that component, so the cut diagram and its boundary-band extension both have no generators and vanish) on the Heegaard Floer side, both complex dimensions are preserved.
+\end{proof}
+
+\begin{lemma}[Boundary connectedness and vertical-arc reduction to a handlebody]\label{lem:vertical-drilling}
+Let $(M,\gamma)$ be a connected balanced sutured three-manifold with $H_2(M;\mathbb{Z})=0$. Then:
+\begin{enumerate}
+\item $\partial M$ is connected.
+\item There exists a finite disjoint collection $T=a_1\cup\dots\cup a_m$ of properly embedded vertical arcs in $(M,\gamma)$ (meaning $|a_k\cap R_+(\gamma)|=|a_k\cap R_-(\gamma)|=1$ for each $k=1,\dots,m$) such that the exterior $M_T=M\setminus\interior(N(T))$ is a handlebody.
+\item For every subset $I\subseteq\{1,\dots,m\}$, the partial exterior $M_I=M\setminus\interior\bigl(N(\bigcup_{k\in I} a_k)\bigr)$ satisfies $H_2(M_I;\mathbb{Z})=0$. Moreover, for every $k\notin I$, the arc $a_k$ is rationally null-homologous in $(M_I,\partial M_I)$, i.e.\ $[a_k]=0\in H_1(M_I,\partial M_I;\mathbb{Q})$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) In the homology long exact sequence of the pair $(M,\partial M)$,
+\[
+  0 = H_3(M;\mathbb{Z}) \longrightarrow H_3(M,\partial M;\mathbb{Z})
+  \xrightarrow{\;\partial\;} H_2(\partial M;\mathbb{Z})
+  \longrightarrow H_2(M;\mathbb{Z}) = 0,
+\]
+the connecting map $\partial\colon \mathbb{Z} \to \mathbb{Z}^{|\pi_0(\partial M)|}$ is surjective, forcing $|\pi_0(\partial M)|=1$.
+
+(2) Since $M$ is a compact connected oriented three-manifold with nonempty boundary, it admits a handle decomposition consisting of a single $0$-handle, finitely many $1$-handles, and finitely many $2$-handles (no $3$-handles are required because $\partial M\neq\emptyset$). Let $H\subset M$ be the union of the $0$-handle and all $1$-handles; then $H$ is a handlebody, and $M$ is obtained from $H$ by attaching $m$ three-dimensional $2$-handles. The cocores $a'_1,\dots,a'_m$ of these $2$-handles are pairwise disjoint properly embedded arcs in $M$ whose exterior $M\setminus\interior(N(a'_1\cup\dots\cup a'_m))$ is diffeomorphic to $H$. Since $\partial M$ is connected by~(1) and both $\interior(R_+(\gamma))$ and $\interior(R_-(\gamma))$ are nonempty open subsets of $\partial M$ (as $\gamma$ separates $\partial M$ into $R_+(\gamma)$ and $R_-(\gamma)$), the ordered configuration space of $2m$ distinct points in $\partial M$ is path connected. Extending a path of configurations by ambient isotopy across a collar of $\partial M$ in $M$, applied solely to the arcs $a'_1,\dots,a'_m$, moves one endpoint of each $a'_k$ into $\interior(R_+(\gamma))$ and the other into $\interior(R_-(\gamma))$ (tested against the original suture $\gamma$) while keeping all $2m$ endpoints pairwise distinct. The images $a_1,\dots,a_m$ form a vertical tangle $T$ whose exterior $M_T$ is diffeomorphic to the handlebody $H$.
+
+(3) If $I'=I\setminus\{k\}$ for some $k\in I$, then $M_{I'}$ is obtained from $M_I$ by attaching a three-dimensional $2$-handle $D^2\times[-1,1]$ along the meridian of $a_k$ on $\partial M_I$. By excision, $H_3(M_{I'},M_I;\mathbb{Z})\cong H_3(D^2,S^1;\mathbb{Z})=0$, so the long exact sequence of the pair $(M_{I'},M_I)$ gives an injection
+\[
+  0 = H_3(M_{I'},M_I;\mathbb{Z}) \longrightarrow H_2(M_I;\mathbb{Z})
+  \longrightarrow H_2(M_{I'};\mathbb{Z}).
+\]
+By induction on $|I|$ starting from $M_\emptyset=M$ with $H_2(M;\mathbb{Z})=0$, we obtain $H_2(M_I;\mathbb{Z})=0$ for every $I\subseteq\{1,\dots,m\}$. Finally, by Poincar\'e--Lefschetz duality and the universal coefficient theorem,
+\[
+  H_1(M_I,\partial M_I;\mathbb{Q})
+  \;\cong\; H^2(M_I;\mathbb{Q})
+  \;\cong\; \Hom_{\mathbb{Q}}\bigl(H_2(M_I;\mathbb{Q}),\mathbb{Q}\bigr)
+  = 0,
+\]
+so every vertical arc $a_k$ ($k\notin I$) satisfies $[a_k]=0\in H_1(M_I,\partial M_I;\mathbb{Q})$.
+\end{proof}
+
+We now recall the single-arc banded twist construction of Li and Ye \cite[\S3.1]{LY24} (originating in \cite[\S3.2]{LY22}) and verify that it interacts cleanly with the remaining arcs in a vertical tangle. Let $(M,\gamma)$ be a connected balanced sutured three-manifold with $H_2(M;\mathbb{Z})=0$, and let $T=a_1\cup\dots\cup a_m$ ($m\ge 1$) be a vertical tangle in $(M,\gamma)$ with handlebody exterior $M_T$. Orient $a=a_1$ from its endpoint $p_+\in\interior(R_+(\gamma))$ to its endpoint $p_-\in\interior(R_-(\gamma))$, and let $M_a=M\setminus\interior(N(a))$, with positively oriented meridian $\gamma_1\subset\partial N(a)$.
+
+Because every component of $\partial M$ meets $\gamma$, every component of $R_+(\gamma)$ and $R_-(\gamma)$ has nonempty boundary on $\gamma$. Deleting the $m-1$ interior points $a_2\cap R_+(\gamma),\dots,a_m\cap R_+(\gamma)$ from the two-manifold $R_+(\gamma)$ preserves connectedness of each component, so we may choose embedded arcs $\zeta_+\subset R_+(\gamma)$ (joining $p_+$ to $\gamma$) and $\zeta_-\subset R_-(\gamma)$ (joining $p_-$ to $\gamma$) with distinct endpoints on $\gamma$ and disjoint from $a_2,\dots,a_m$. After removing $\interior(N(a))$ and extending across $\partial N(a)$ along two disjoint arcs parallel to $a$ with distinct endpoints on $\gamma_1$, these become disjoint properly embedded arcs in $R_\pm(\gamma\cup\gamma_1)$ joining $\gamma_1$ to $\gamma$. Following \cite[\S3.1, Fig.~7]{LY24}, let $\Gamma_0$ be obtained from $\gamma\cup\gamma_1$ by band sum along $\zeta_+$ and $\zeta_-$, and for each $n\in\mathbb{N}$ let $\Gamma_n$ be obtained from $\Gamma_0$ by $n$ twists along $-\gamma_1$ inside a narrow collar neighborhood of $\gamma_1$ on $\partial N(a)$.
+
+\begin{lemma}[Preservation of hypotheses and the instanton large-twist limit]\label{lem:shi-slope}
+In the setting above, for every $n\in\mathbb{N}$:
+\begin{enumerate}
+\item $(M_a,\Gamma_n)$ is a connected balanced sutured three-manifold with $H_2(M_a;\mathbb{Z})=0$, and $T'=a_2\cup\dots\cup a_m$ is a vertical tangle of $m-1$ arcs in $(M_a,\Gamma_n)$ whose exterior is the handlebody $M_T$.
+\item There exists $n_0\in\mathbb{N}$ such that for all $n\ge n_0$,
+\[
+  i(-M_a,-\Gamma_{n+1}) - i(-M_a,-\Gamma_n) = i(-M,-\gamma),
+\]
+and hence
+\[
+  \lim_{n\to+\infty}\frac{i(-M_a,-\Gamma_n)}{n} = i(-M,-\gamma).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Removing the open tubular neighborhood $\interior(N(a))$ of a single vertical arc leaves $M_a$ connected, and Lemma~\ref{lem:vertical-drilling}(3) gives $H_2(M_a;\mathbb{Z})=0$. On $\partial M_a$, drilling $a$ removes a disk from each of $R_+(\gamma)$ and $R_-(\gamma)$ and adds an annulus to each, preserving $\chi(R_+)=\chi(R_-)$ for $\gamma\cup\gamma_1$. The two band sums along $\zeta_+$ and $\zeta_-$ together preserve balance: each of $R_+(\gamma\cup\gamma_1)$ and $R_-(\gamma\cup\gamma_1)$ is slit along one arc (adding $1$ to its Euler characteristic) and receives a band from the opposite region (subtracting $1$ from its Euler characteristic), so its Euler characteristic is unchanged. Dehn twisting along $-\gamma_1$ preserves balance and nonemptiness of the sutures for every $n\in\mathbb{N}$. Since $N(a)$, the band neighborhoods of $\zeta_\pm$, and the twist collar on $\partial N(a)$ are all disjoint from $a_2,\dots,a_m$, each arc $a_k$ ($k\ge 2$) retains exactly one endpoint in $R_+(\Gamma_n)$ and one in $R_-(\Gamma_n)$, with exterior $(M_a)_{T'}=M_T$.
+
+(2) By Lemma~\ref{lem:vertical-drilling}(3), the vertical arc $a$ is rationally null-homologous in $(M,\partial M)$. Applying \cite[Lemmas~3.6 and~3.8]{LY24} (whose proofs are given in \cite[Lemmas~3.21 and~3.22]{LY22}, with the removal of the auxiliary trivial tangle explained in \cite[Remark~3.1]{LY24}; cf.\ also the proof of \cite[Proposition~16.5, (16.6)]{Jia26}) to the one-component vertical tangle $\{a\}$ in $(M,\gamma)$, we obtain for every $n\in\mathbb{N}$ an exact triangle of finite-dimensional complex vector spaces
+\[
+  \SHI(-M_a,-\Gamma_n)
+  \longrightarrow \SHI(-M_a,-\Gamma_{n+1})
+  \xrightarrow{\;F_{n+1}\;} \SHI(-M,-\gamma)
+  \xrightarrow{\;G_n\;} \SHI(-M_a,-\Gamma_n),
+\]
+together with an integer $n_0\in\mathbb{N}$ such that $G_n=0$ for all $n\ge n_0$. Consequently, for every $n\ge n_0$ we have a short exact sequence
+\[
+  0 \longrightarrow \SHI(-M_a,-\Gamma_n)
+  \longrightarrow \SHI(-M_a,-\Gamma_{n+1})
+  \xrightarrow{\;F_{n+1}\;} \SHI(-M,-\gamma)
+  \longrightarrow 0,
+\]
+whence $i(-M_a,-\Gamma_{n+1})-i(-M_a,-\Gamma_n)=i(-M,-\gamma)$. Telescoping from $n_0$ to $n$ gives $i(-M_a,-\Gamma_n)=(n-n_0)i(-M,-\gamma)+i(-M_a,-\Gamma_{n_0})$ for all $n\ge n_0$, and dividing by $n$ yields the stated limit.
+\end{proof}
+
+\section{The Large-Twist Limit for Signed Sutured Floer Homology}\label{sec:winding}
+
+We now establish the matching large-twist slope for sutured Heegaard Floer homology over $\mathbb{C}$. We use only the slope of the ranks, which permits us to discard boundedly many generators and to work with the signed triangle product on one diagram at a time.
+
+\begin{theorem}[Signed sutured Floer large-twist limit]\label{thm:sfh-slope}
+Let $(M,\gamma)$ be a nonempty balanced sutured three-manifold with $H_2(M;\mathbb{Z})=0$. Let $a$ be a vertical arc and let $(M_a,\Gamma_n)$ be the banded, twisted sutured manifolds of \cite[\S3.1]{LY24} for this single arc, allowing either choice of direction for all $n$ twists from $\Gamma_0$. Then, as $n\to+\infty$,
+\[
+  h(M_a,\Gamma_n) = n\,h(M,\gamma) + O(1).
+\]
+The implied constant can depend on the pair, the arc, and the two bands.
+\end{theorem}
+
+\subsection{The dual knot}
+
+We may assume $M$ is connected. Indeed, join the components of $M$ in a spanning tree by contact $1$-handles using suture intervals away from the bands and twist collar; these attachments commute with drilling and twisting for all $n$, preserve $H_2=0$, and preserve both ranks in the formula by Lemma~\ref{lem:connected-reduction} (using \cite[Lemma~9.13]{Juh06}). This also handles pairs balanced only in the aggregate.
+
+Let $c$ be the meridian of the drilled arc on $\partial M_a$. After banding, $c$ meets $\Gamma_0$ twice. Push $c$ slightly inside, and on the boundary of its tubular neighborhood denote the meridian by $m$ and the surface parallel by $l$. Filling along $l$ gives a sutured manifold $(N,\delta)$ obtained from $(M,\gamma)$ by a contact $1$-handle. Indeed, the surface-framed surgery amounts to a contact $2$-handle along $c$ followed by a contact $1$-handle \cite[\S3.3, Figs.~3--4, (10)]{BS16b}. Compression along $c$ caps the two sides of the drilled tube and undoes the two bands, restoring the original sutures \cite[proof of Lemma~3.6]{LY24}. Hence
+\[
+  H_2(N;\mathbb{Z})=0,\qquad h(N,\delta)=h(M,\gamma).
+\]
+For the second equality use the product disk of the $1$-handle \cite[Lemma~9.13]{Juh06}; its diagrammatic proof works with signs over $\mathbb{Z}$ as the added band is disjoint from all disk domains.
+
+Let $J$ be the core of the $l$-filling. The parallelism annulus from $c$ to $l$ caps with a meridian disk of the attached solid torus to give a properly embedded disk in $N$ meeting $J$ once. In particular, $[J]$ has infinite order in $H_1(N;\mathbb{Z})$. In the exterior of $J$, take $\mu=l$ as meridian and $\lambda=m$ (up to sign) as longitude. The pairs $(M_a,\Gamma_n)$ are Dehn fillings of the exterior of $J$ with slopes $\lambda+\epsilon n\mu$ for one fixed $\epsilon\in\{1,-1\}$ (determined by the twist direction). To see this, twist the parallelism annulus in the exterior: its boundary action twists the sutures once along $c$ and takes $m$ to $m\pm l$ on the inner torus. Iterating gives the assertion; in particular, there is one full winding per twist of the sutures.
+
+\subsection{The triple, its periods, and homotopy groups}
+
+Use a sutured Heegaard triple subordinate to the framed knot $J$ \cite[Definitions~6.2--6.4, Lemma~6.5, and Proposition~6.6]{Juh16}. Performing exterior stabilizations if necessary \cite[Definition~6.4 and Lemma~6.5]{Juh16}, we arrange that the connected Heegaard surface $\Sigma$ has $d\ge 3$ curves in each attaching set:
+\[
+  \boldsymbol\alpha,\qquad
+  \boldsymbol\beta=(\boldsymbol\beta',\mu),\qquad
+  \boldsymbol\eta=(\boldsymbol\eta',\lambda_n),
+\]
+with $n\ge 2$. Here and below curves are also used for their homology classes. The old pair $(\Sigma,\boldsymbol\alpha,\boldsymbol\beta)$ presents $(N,\delta)$, the new pair $(\Sigma,\boldsymbol\alpha,\boldsymbol\eta)$ presents $(M_a,\Gamma_n)$, and $\lambda_n$ is obtained by winding a fixed longitude $\lambda$ around $\mu$ through $n$ turns of sign $\epsilon$. The curves $\mu,\lambda$ intersect once transversely and miss $\boldsymbol\beta'$. Under compression along $\boldsymbol\beta'$ they lie on the punctured torus of the knot exterior, so the image of $\lambda$ in $H_1(N;\mathbb{Z})$ is $\pm[J]$. The curves $\boldsymbol\eta'$ are small Hamiltonian translates of the corresponding $\boldsymbol\beta'$ curves, one in each of a collection of pairwise disjoint annuli, with two transverse intersections per pair. Use a separate annulus $A$ around $\mu$ for the winding. Across all these annuli the $\boldsymbol\alpha$ curves consist of radial strands. We choose the translates small enough that each strand meets the corresponding translate just once, away from the two intersections of the pair.
+
+Put
+\[
+  F = H_1(\Sigma;\mathbb{Z})/\langle\boldsymbol\alpha,\boldsymbol\beta'\rangle.
+\]
+The classes of the old attaching curves $\boldsymbol\alpha\cup\boldsymbol\beta$ together are independent over $\mathbb{Z}$. Indeed, $N$ has the homotopy type of $\Sigma$ with one $2$-cell attached along each curve of $\boldsymbol\alpha\cup\boldsymbol\beta$, and the kernel of the boundary map from the free abelian group on these $2$-cells to $H_1(\Sigma;\mathbb{Z})$ is $H_2(N;\mathbb{Z})=0$. Thus $\mu$ has infinite order in $F$. Since $F/\langle\mu\rangle=H_1(N;\mathbb{Z})$, the proper disk meeting $J$ once shows that $\mu$ and $\lambda$ are linearly independent in $F$. Consequently, even over $\mathbb{Q}$, the only homological relations among all three attaching sets are linear combinations of the differences of corresponding translates $\beta'_j-\eta'_j$. In particular, neither the old pair nor the new pair has a nonzero periodic domain.
+
+A triply periodic domain is therefore a linear combination of the thin annular domains between corresponding translates $\beta'_j$ and $\eta'_j$. Its boundary determines it uniquely since $\Sigma$ has no closed component. In each translated annulus the thin domain has two lobes of opposite sign. Because the annuli are pairwise disjoint, every nonzero such linear combination has both positive and negative multiplicities. This proves admissibility of the full triple \cite[Definition~5.10]{Juh16}.
+
+Moreover, the choice $d\ge 3$ controls the homotopy groups of the symmetric product $X:=\Sym^d(\interior(\Sigma))$. Since $\Sigma$ is compact and connected with nonempty boundary, $\interior(\Sigma)$ deformation retracts onto a finite wedge of circles, so $X$ has the homotopy type of the $d$-skeleton of a torus \cite[Lemmas~2--3]{KS06}; completing the $d$-skeleton adds cells of dimension at least $d+1\ge 4$, whence $\pi_2(X)=0$ (see \cite[Lemma~11.1]{Jia26}). For each attaching set $\mathbb{T}\in\{\mathbb{T}_{\boldsymbol\alpha},\mathbb{T}_{\boldsymbol\beta},\mathbb{T}_{\boldsymbol\eta}\}$, linear independence of its $d$ curves in $H_1(\Sigma;\mathbb{Z})$ implies that $\mathbb{T}\hookrightarrow X$ injects on $\pi_1$, and the homotopy long exact sequence of $(X,\mathbb{T})$ yields $\pi_2(X,\mathbb{T})=0$. Smoothing the product K\"ahler form near the big diagonal away from all three tori (as in \cite[Corollary~7.2]{Per08}, \cite[\S11.4, pp.~71--72]{Jia26}, and \cite[\S7.1]{AM25}) makes all three tori Lagrangian and weakly exact, so the area-index monotonicity condition on boundary disks is vacuous and neither sphere bubbles nor single-torus disk bubbles can occur.
+
+\subsection{Copies of the old classes}
+
+Model $A$ on $(\mathbb{R}/\mathbb{Z})\times[0,1]$ with $\mu$ horizontal. Inside $A$ use the helical arc $(\theta_*+\epsilon nt,t)$, $0\le t\le 1$, for $\lambda_n$ ($n\ge 2$), and keep the returning arc outside $A$ fixed. Choose $\theta_*$ off the radial strands and place $\mu$ at an interior level where the angle is $\theta_*$, for example after $\lfloor n/2\rfloor$ turns; this amounts to changing the transverse coordinate in $A$. Smooth at the ends away from all intersections. Each old generator $x\in\mathbb{T}_{\boldsymbol\alpha}\cap\mathbb{T}_{\boldsymbol\beta}$ now has $n$ winding lifts $x_i$ ($0\le i<n$), obtained by taking the intersection in turn $i$ on its radial strand in $A$ and taking the nearest translated intersections in the other annuli. Only a bounded number of new generators use the returning arc of $\lambda_n$ outside $A$, since that arc and all other curves outside $A$ are fixed independently of $n$. (If the old diagram has no generators at all, then every new generator is an outside generator, giving $h(M_a,\Gamma_n)=O(1)=n\cdot 0+O(1)$ immediately.)
+
+The relative $\Spinc$ difference class of two new generators is represented by joining their points along the attaching curves of the two sets, modulo the classes of those curves \cite[Lemma~4.7]{Juh06}. For winding generators, with a consistent direction of comparison, it takes the form
+\begin{equation}\label{eq:winding-difference}
+  d(x,y) + \epsilon(i-j)\mu
+  \quad\text{in } F/\langle\lambda+\epsilon n\mu\rangle.
+\end{equation}
+Here $d(x,y)\in F$ is independent of $n,i,j$. Indeed, use the segment of the helix within $A$ and retract it to $\mu$, moving the endpoints along their radial strands. The two partial turns determine a fixed path on $\mu$, and the remaining signed whole turns give the second term. Retracting the other translated arcs changes their endpoints along the corresponding radial strands as well. This computes the difference already in $F$ for the specified choice of the helix segment; in particular, $d(x,y)$ reduces to the old difference modulo $\mu$. The classes $d(x,y)$ are additive by concatenation, since the helix segments join in an interval and all other path choices differ by curves killed in $F$.
+
+Fix an old relative $\Spinc$ class of generators. Relative to a reference generator in it we obtain integers $b_x$ such that $d(x,y)=(b_x-b_y)\mu$. They exist integrally because the quotient giving the old difference is by the cyclic subgroup generated by $\mu$. Thus each common value of $i+\epsilon b_x$ gives a copy of the old class, provided all indices $i$ lie in $[0,n-1]$.
+
+To exclude extra identifications, take a rational linear functional on $F\otimes\mathbb{Q}$ sending $\lambda$ to $1$ and $\mu$ to $0$. If \eqref{eq:winding-difference} vanishes, the multiple $q\in\mathbb{Z}$ of $\lambda+\epsilon n\mu$ on the right before quotienting is determined by $d(x,y)$. A second functional sending $\mu$ to $1$ and $\lambda$ to $0$ gives $i-j=qn+O(1)$, with a bound uniform over the finitely many old generators. If $i$ stays a sufficiently large fixed distance from both ends $0$ and $n-1$, this forces $q=0$. Reduction modulo $\mu$ then identifies the old classes, and the shifted indices agree. Discarding bounded end ranges (including a uniform buffer for the range of $b_x$) leaves $n-O(1)$ full copies of each old class. Remove also any copy containing an outside generator in its new relative $\Spinc$ class; since there are only $O(1)$ outside generators, this removes only boundedly many copies. Each remaining copy is a full direct summand of the new chain complex, and the total number of unused generators is $O(1)$.
+
+\subsection{The signed triangle map and agreement of orientation systems}
+
+Fix $n\ge 2$, a remaining copy, and its old summand. We equip the individual attaching circles with orientations and their Lie group Spin structures, and take the resulting product Spin structures on $\mathbb{T}_{\boldsymbol\alpha},\mathbb{T}_{\boldsymbol\beta},\mathbb{T}_{\boldsymbol\eta}$ together with their underlying Pin structures and induced coupled orientations on the pairs (following \cite[Convention~3.1, Example~3.27, and \S7.1]{AM25}; note that taking products of Spin structures avoids the Pin-product obstruction flagged in \cite[Example~3.27]{AM25}). Trivializing the extra rank-one orientation lines of \cite[\S7.1]{AM25} leaves the complexes unchanged up to isomorphism and preserves all complex homology dimensions.
+
+We verify first that on the old pair $(\Sigma,\boldsymbol\alpha,\boldsymbol\beta)$ and on the new pair $(\Sigma,\boldsymbol\alpha,\boldsymbol\eta)$, this product-Spin complex computes the same complex homology dimensions $h(N,\delta)$ and $h(M_a,\Gamma_n)$ as the standard signed complexes of \cite{Juh06,Juh08,Jia26}. Indeed, on either pair, two Whitney strips with the same endpoints differ by a periodic domain and therefore have the same domain; concatenating one with the reverse of the other produces torus boundary loops whose homology classes give a relation among all attaching curves of that pair. Linear independence forces both winding vectors in $\pi_1(\mathbb{T})$ to vanish, so the boundary loops contract inside the respective tori, leaving a sphere in $X$ that is nullhomotopic since $\pi_2(X)=0$. Hence any two Whitney strips with the same endpoints are homotopic, so the ratio of any two coherent orientation systems is multiplicative on paths of generators and trivial on closed loops. Fixing one reference path from a base generator to each generator in its relative $\Spinc$ class realizes this ratio by diagonal $\pm 1$ signs on generators, giving a chain isomorphism over $\mathbb{Z}$ (compare \cite[Lemma~11.2]{Jia26}). We do not claim uniqueness of sign systems on the auxiliary pair $(\boldsymbol\beta,\boldsymbol\eta)$, which carries thin periods; there we use the chosen product-Spin orientations explicitly.
+
+Use the triangle product with the auxiliary element $\Theta\in\mathbb{T}_{\boldsymbol\beta}\cap\mathbb{T}_{\boldsymbol\eta}$, ordering $\boldsymbol\beta$ and $\boldsymbol\eta$ so that the small winding triangles in Subsection~\ref{subsec:triangularity} represent positively oriented domains (matching \cite[Convention~3.1]{AM25}). Restricting at the source and projecting at the target to the fixed copy and its old summand defines a linear map in one of the two directions between them (restriction and projection commute with the pair differentials because those preserve relative $\Spinc$ classes).
+
+For each fixed $n\ge 2$, fix a split surface complex structure $j$ on $\Sigma$ compatible with the strip and radial charts below, and choose simultaneously generic nearly symmetric strip paths and triangle perturbation data arbitrarily close to the split structure, agreeing on the cylindrical ends and remaining split near the big diagonal and near the divisors of configurations containing a chosen interior test point of any region of the triple or a point of a collar of $\partial\Sigma$, with these neighborhoods disjoint from the three attaching tori (compare \cite[Definition~3.1, Theorem~3.4, and \S8.2]{OS04a}, \cite[\S5]{Juh16}, and \cite[\S11.4]{Jia26}). Positivity of intersections keeps all domains nonnegative, collar avoidance keeps all curves in a fixed compact subset of $X$, and admissibility gives finitely many nonnegative domains at fixed ends \cite[Proposition~5.12 and Definition~5.13]{Juh16}. For any fixed endpoints, equal domains determine equal boundary windings on each attaching torus and hence a unique homotopy class (since $\pi_2(X)=0$ and each torus injects on $\pi_1$), fixing symplectic area per domain and giving uniform energy bounds as the perturbations tend to the split limit. Because $\pi_2(X)=\pi_2(X,\mathbb{T})=0$, no sphere bubbles or single-torus disk bubbles arise in the Gromov compactification, leaving only the three strip breakings; by \cite[\S3.6, (32)--(33)]{AM25}, the triangle product is therefore a signed chain map once $\partial\Theta=0$.
+
+The auxiliary element $\Theta$ uses the sole intersection of $\mu$ and $\lambda_n$ together with one intersection of each Hamiltonian pair $(\beta'_j,\eta'_j)$, chosen in Subsection~\ref{subsec:triangularity} by the cyclic side order of its triangles. Every auxiliary generator uses the unique point of $\mu\cap\lambda_n$, since these curves miss all translated pairs. The boundary of an auxiliary strip on either winding circle is therefore an integral number of full turns. Subtracting one signed elementary lobe domain at each differing translate corner leaves a periodic domain, so homological independence forces both full-turn coefficients to vanish and leaves only thin periods. Consequently, every nonnegative auxiliary domain is confined to the disjoint translated annuli apart from its constant winding coordinate. In Maslov index one, a nonnegative sum of lobe domains must be a single elementary lobe in one translated annulus. For sufficiently close generic data (as justified by the split-limit continuation argument in Subsection~\ref{subsec:triangularity}), each such single-lobe domain contributes a unique regular strip with its split determinant orientation. By \cite[Example~3.27]{AM25} (applied to the product Spin structures), the two bigons in the single moving coordinate carry a common tensor sign from the constant factors, while \cite[Example~3.23]{AM25} gives opposite signs in the moving coordinate. Hence the two bigons cancel over $\mathbb{Z}$, proving $\partial\Theta=0$ and establishing that the triangle product with $\Theta$ is a chain map over $\mathbb{Z}$.
+
+For any triangle between the prescribed summands, the coefficient of its boundary on the returning arc of $\lambda_n$ outside $A$ is zero. For a matching generator and its lift this holds for the small triangle. For any other endpoints in the two summands, join them to a matching pair by domains on the old and new diagrams, which exist by the difference criterion \cite[Corollary~4.8 and Proposition~4.9]{Juh06}. On the new side the difference vanishes already in $F$ using the helix segment in $A$, so adjusting by full $\boldsymbol\alpha$ and $\boldsymbol\eta'$ turns (without adding any full $\lambda_n$ turn) yields a connecting domain with zero returning coefficient. Any remaining difference from the glued matching triangle is triply periodic and hence has zero returning coefficient. The same reasoning for pair strips and auxiliary strips shows that this condition also persists under breaking, so the product counts the entire projected chain map.
+
+\subsection{Triangularity, split-limit continuation, and the diagonal}\label{subsec:triangularity}
+
+Collapse the thin annuli onto their old cores, including $A$ onto $\mu$. In terms of domains, read off the coefficients on the old regions outside the collars; in doing so erase the returning arc, across which there is no jump. Each old cut region with the collars removed is connected, since one has just removed narrow collars of its sides in the radial charts. The result is a domain on the old pair $(\Sigma,\boldsymbol\alpha,\boldsymbol\beta)$ between the old generators, replacing a winding state by its nearest old state. Indeed, summing the changes of the boundary coefficient along a radial $\boldsymbol\alpha$ segment gives the old corner equation, while the corners of $\Theta$ involve no $\boldsymbol\alpha$ curve. A holomorphic triangle therefore gives a nonnegative old domain. Such domains define a partial order in the direction of the map, since they add and no nonzero nonnegative periodic domain exists. Equivalently, one can order by the area of the old domain from a fixed reference generator, choosing the sign so that a nonzero nonnegative domain strictly increases area. This defines a filtration because the old domain is unique. Thus the matrix of the chain map is triangular.
+
+A diagonal triangle projects to the zero old domain. Its domain is therefore supported in the disjoint annuli, with one point in each annulus at every corner (giving three vertices of the coordinate triangle in each annulus). We describe the domain and its split holomorphic representative in local coordinates, as in \cite[proof of Theorem~4.1, pp.~23--24]{OS04} and \cite[Definition~4.3 and Fig.~1]{OS11}. In the universal covering strip of $A$, the three sides lie on a horizontal line, a vertical line, and the straight lift of the helix. Take the lift ending at the chosen winding point and follow the helix back to its intersection with the core $\mu$; the three segments bound a Euclidean triangle. Its cyclic side order depends only on the sign $\epsilon$ of the slope, since switching the side of the horizontal line rotates the triangle by $\pi$ up to scaling; this determines the ordering of $\boldsymbol\beta$ and $\boldsymbol\eta$ above. The zero returning coefficient fixes the lifted helical path up to homotopy, and the radial path stays in its strand, so the horizontal side has a unique lift closing the triangle. Thus the triangle is embedded upstairs even when its projection winds several times.
+
+In each other annulus take the short triangle bounded by the radial strand, the core $\beta'_j$, and its translate $\eta'_j$. Place both intersections of the two circles in a single gap between radial strands, leaving all strands in one lobe, with the two lobes of equal area and opposite signs in the thin period (achievable with a zero-mean graph by making the long lobe shallow). Of the two ends of this lobe, choose the one giving the prescribed cyclic side order; all radial strands in the lobe give the same choice, independently of the generator. The small triangle occupies only a proper part of its lobe, so adding any nonzero multiple of the two-lobe period forces a negative coefficient either in the other lobe or in the unused part of this one. Thus each diagonal entry admits a unique nonnegative domain $D_{\mathrm{diag}}$, equal to the sum of the projection of the lifted Euclidean triangle in $A$ and one proper sub-lobe triangle in each translated annulus.
+
+We now pass from the split limit to generic nearby data at fixed $n\ge 2$, ruling out broken limits even with changed intermediate corners. Let $u_\nu$ be a sequence of holomorphic triangles in the fixed domain $D_{\mathrm{diag}}$ (or auxiliary bigons in a fixed single-lobe domain) for perturbations converging to the split structure $j$. By the uniform energy bound established above, Gromov compactness yields a broken limit building whose component domains are nonnegative and sum to the relevant prescribed total domain ($D_{\mathrm{diag}}$ or the single lobe). On the split symmetric product $\Sym^d(\Sigma,j)$, if any moving coordinate of a component entered an open region outside the support of its domain, the open mapping theorem (passing to a local branched parameter if needed) would force strictly positive local multiplicity there. Hence every moving coordinate is confined to the closed support of the relevant total domain throughout the entire broken building. Because the disjoint annuli each contain exactly one point at the external vertices, continuity forces each annulus to retain exactly one point in every level of the building, with no collisions or permutations between annuli; thus every level splits into independent one-coordinate problems.
+
+We check that no nonconstant strip level can occur in a broken diagonal limit, regardless of any changed intermediate corners:
+\begin{itemize}
+\item In a translated annulus, the total diagonal domain $D_{\mathrm{diag}}$ covers only a proper part of one lobe. Any nonconstant $(\beta'_j,\eta'_j)$-strip domain differs from a sum of lobes by thin periods and must cover at least one full lobe, so no auxiliary strip fits inside $D_{\mathrm{diag}}$. Moreover, a radial $\alpha$-strand meets each of $\beta'_j$ and $\eta'_j$ in a single point, so it supports no nonconstant strip with either circle.
+\item In $A$, the horizontal core $\mu$ and the helix $\lambda_n$ meet in a single point, ruling out nonconstant $(\mu,\lambda_n)$-strips. Any $(\alpha,\lambda_n)$- or $(\alpha,\mu)$-strip confined to the closed support of $D_{\mathrm{diag}}$ lifts to the universal covering strip of $A$, where the fixed lifted radial line meets the fixed lifted helical (or horizontal) line in at most one point; hence any such strip has both endpoints at that same intersection and zero symplectic area by exactness of the contractible lines upstairs.
+\end{itemize}
+Similarly, an elementary auxiliary bigon has total domain equal to a single lobe and admits no decomposition into two nonconstant strips. Therefore every limiting configuration is unbroken: it is the unique split holomorphic representative in its domain (up to $\mathbb{R}$-translation for a bigon).
+
+Finally, in each coordinate the three-cornered split disk is unique by uniformization and regular of index zero. In the covering strip of $A$, the boundary winds once around interior points of the lifted triangle and zero times outside, so positivity gives degree one before uniformization even when the projection winds several times. Straightening the sides near the three corners (each of interior angle $a\pi$ with $0<a<1$), a decaying holomorphic variation behaves at worst like $z^a$ near a corner; dividing by the derivative of the uniformizing map (of order $z^{a-1}$) produces a holomorphic tangent vector field on the disk tangent to its boundary and vanishing at the three marked points. Doubling gives a holomorphic section of the tangent bundle of the sphere twisted down by three points, $\mathcal{O}(2-3)=\mathcal{O}(-1)$, which has $H^0=H^1=0$ (equivalently, the kernel vanishes and the real index is $2+1-3=0$, so the cokernel also vanishes). Likewise, for an elementary two-cornered auxiliary bigon, doubling with two marked points gives $\mathcal{O}(2-2)=\mathcal{O}(0)$, whose one-dimensional real kernel is generated by $\mathbb{R}$-translation and whose cokernel vanishes. Covering projection does not alter the linearized boundary problem, and other radial intersections along the sides of the long lifted triangle impose no marked points. By the implicit function theorem and compactness, for a single sufficiently close generic perturbation at fixed $n$ covering the finitely many diagonal and auxiliary counts simultaneously, each diagonal triangle continues uniquely with orientation sign $\pm 1$ over $\mathbb{Z}$, and the split auxiliary bigon counts persist with their opposite signs.
+
+\begin{proof}[Proof of Theorem~\ref{thm:sfh-slope}]
+For each $n\ge 2$, the triangular product matrix over $\mathbb{Z}$ on every retained copy has diagonal entries $\pm 1$ and is therefore invertible over $\mathbb{Z}$ and over $\mathbb{C}$. Hence each retained copy has the same complex homology dimension as its corresponding old summand. Summing over all old relative $\Spinc$ classes and bounding the unused summands by their total number of generators $O(1)$ yields $h(M_a,\Gamma_n) = n\,h(N,\delta) + O(1) = n\,h(M,\gamma) + O(1)$.
+\end{proof}
+
+\section{Proof of the Main Comparison and Its Corollaries}\label{sec:main-proof}
+
+Combining Theorem~\ref{thm:handlebody}, Lemma~\ref{lem:shi-slope}, and Theorem~\ref{thm:sfh-slope}, we now establish our main result and deduce its consequences for rational homology three-spheres and knots therein.
+
+\begin{theorem}[Main comparison for $H_2$-acyclic balanced sutured three-manifolds]\label{thm:main-sutured}
+Let $(M,\gamma)$ be a nonempty balanced sutured three-manifold with $H_2(M;\mathbb{Z})=0$. Then there is a noncanonical isomorphism of complex vector spaces
+\[
+  \SHI(M,\gamma) \;\cong\; \SFH(M,\gamma;\mathbb{C}).
+\]
+In particular, the spectral sequence $E^2\cong\SFH(M,\gamma;\mathbb{C})\Longrightarrow \operatorname{gr}^F\SHI(M,\gamma)$ of \cite[Corollary~1.2]{Jia26} collapses at the $E^2$ page.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:connected-reduction}, attaching $|\pi_0(M)|-1$ contact $1$-handles along a spanning tree of the components of $M$ preserves $H_2=0$ and both complex dimensions $i$ and $h$, so we may assume without loss of generality that $M$ is connected.
+
+For each integer $m\ge 0$, consider the statement $\mathcal{P}(m)$: for every connected balanced sutured three-manifold $(M,\gamma)$ with $H_2(M;\mathbb{Z})=0$ that admits a vertical tangle $T=a_1\cup\dots\cup a_m$ of $m$ arcs whose exterior $M_T$ is a handlebody, we have $i(M,\gamma)=h(M,\gamma)$.
+
+By Lemma~\ref{lem:vertical-drilling}(2), every connected balanced sutured three-manifold $(M,\gamma)$ with $H_2(M;\mathbb{Z})=0$ satisfies the hypothesis of $\mathcal{P}(m)$ for some $m\ge 0$, so it suffices to prove $\mathcal{P}(m)$ for all $m\ge 0$ by induction on $m$.
+
+\emph{Base case $m=0$.} When $m=0$, $M=M_\emptyset$ is itself a connected handlebody, so $i(M,\gamma)=h(M,\gamma)$ holds by Theorem~\ref{thm:handlebody}.
+
+\emph{Inductive step.} Suppose $m\ge 1$ and $\mathcal{P}(m-1)$ holds. Let $(M,\gamma)$ be a connected balanced sutured three-manifold with $H_2(M;\mathbb{Z})=0$ admitting an $m$-component vertical tangle $T=a_1\cup\dots\cup a_m$ with handlebody exterior $M_T$. Simultaneous orientation reversal sends $(M,\gamma)$ to the connected balanced sutured three-manifold $(M',\gamma'):=(-M,-\gamma)$, which still satisfies $H_2(M';\mathbb{Z})=0$, preserves the underlying subsurfaces $R_+(\gamma')=-R_+(\gamma)$ and $R_-(\gamma')=-R_-(\gamma)$, and retains the same arcs $T$ (oriented from $R_+$ to $R_-$) as an $m$-component vertical tangle with handlebody exterior.
+
+Applying the construction of Section~\ref{sec:drilling} to $(M',\gamma')$ and $a=a_1$ yields the banded, twisted family $(M'_a,\Gamma'_n)$ ($n\in\mathbb{N}$). Reversing orientations back produces the family
+\[
+  (M_a,\widetilde\Gamma_n) := (-M'_a,-\Gamma'_n),
+\]
+where $M_a=M\setminus\interior(N(a))$ and $\widetilde\Gamma_n$ is obtained from $\gamma\cup\gamma_1$ by band sums along the arcs $\zeta_\pm$ (disjoint from $a_2,\dots,a_m$) followed by $n$ twists along the meridian of $a$ in the opposite handedness to that of $(M'_a,\Gamma'_n)$ (since reversing the orientation of the boundary surface $\partial M_a$ reverses the handedness of a Dehn twist, while also flipping the sign of the oriented meridian for the band data).
+
+By Lemma~\ref{lem:shi-slope}(1) applied to $(M',\gamma')$ (and then reversing orientations), for every $n\in\mathbb{N}$ the pair $(M_a,\widetilde\Gamma_n)$ is a connected balanced sutured three-manifold with $H_2(M_a;\mathbb{Z})=0$ admitting the $(m-1)$-component vertical tangle $T'=a_2\cup\dots\cup a_m$ with handlebody exterior $M_T$. Hence the induction hypothesis $\mathcal{P}(m-1)$ gives
+\begin{equation}\label{eq:ind-equality}
+  i(M_a,\widetilde\Gamma_n) = h(M_a,\widetilde\Gamma_n)
+  \qquad\text{for all } n\in\mathbb{N}.
+\end{equation}
+On the instanton side, Lemma~\ref{lem:shi-slope}(2) applied to $(M',\gamma')$ (using $-M'=M$ and $-\gamma'=\gamma$) yields
+\begin{equation}\label{eq:shi-lim}
+  \lim_{n\to+\infty}\frac{i(M_a,\widetilde\Gamma_n)}{n} = i(M,\gamma).
+\end{equation}
+On the Heegaard Floer side, Theorem~\ref{thm:sfh-slope} applied directly to $(M,\gamma)$ and the twisted family $(M_a,\widetilde\Gamma_n)$ gives
+\begin{equation}\label{eq:sfh-lim}
+  \lim_{n\to+\infty}\frac{h(M_a,\widetilde\Gamma_n)}{n} = h(M,\gamma).
+\end{equation}
+Combining \eqref{eq:ind-equality}, \eqref{eq:shi-lim}, and \eqref{eq:sfh-lim} yields $i(M,\gamma)=h(M,\gamma)$, completing the induction. Since $\SHI(M,\gamma)$ and $\SFH(M,\gamma;\mathbb{C})$ are finite-dimensional complex vector spaces of equal dimension, they are noncanonically isomorphic. Finally, in the spectral sequence of \cite[Corollary~1.2]{Jia26}, every nonzero higher differential strictly lowers total complex dimension, so equality of dimensions forces $E^2=E^\infty$.
+\end{proof}
+
+\begin{corollary}[Kronheimer--Mrowka comparison for rational homology three-spheres]\label{cor:qhs3}
+For every closed connected oriented rational homology three-sphere $Y$, there is a noncanonical isomorphism of complex vector spaces
+\[
+  I^\#(Y;\mathbb{C}) \;\cong\; \HFhat(Y;\mathbb{C}).
+\]
+In particular, $Y$ is an instanton L-space (meaning $\dim_{\mathbb{C}} I^\#(Y;\mathbb{C})=|H_1(Y;\mathbb{Z})|$) if and only if $Y$ is a Heegaard Floer L-space over $\mathbb{C}$ (meaning $\dim_{\mathbb{C}}\HFhat(Y;\mathbb{C})=|H_1(Y;\mathbb{Z})|$).
+\end{corollary}
+
+\begin{proof}
+Let $Y(1)=(Y\setminus\interior(B^3),\delta)$ be the balanced sutured three-manifold obtained by removing an open $3$-ball from $Y$ and placing a single simple closed suture on $\partial B^3$ \cite[Example~2.3]{Juh06}. By excision, Poincar\'e duality, and the universal coefficient theorem,
+\[
+  H_2(Y\setminus\interior(B^3);\mathbb{Z})
+  \;\cong\; H_2(Y;\mathbb{Z})
+  \;\cong\; H^1(Y;\mathbb{Z})
+  \;\cong\; \Hom_{\mathbb{Z}}(H_1(Y;\mathbb{Z}),\mathbb{Z})
+  = 0,
+\]
+because $H_1(Y;\mathbb{Z})$ is finite. By \cite[Definition~2.17]{LY22} (using \cite[\S7.4]{KM10b}), $I^\#(Y;\mathbb{C})\cong\SHI(Y(1))$, while by \cite[Proposition~9.1]{Juh06} (and \cite[\S7.2]{AM25} with signs over $\mathbb{Z}$), $\HFhat(Y;\mathbb{C})\cong\SFH(Y(1);\mathbb{C})$. Theorem~\ref{thm:main-sutured} therefore yields $I^\#(Y;\mathbb{C})\cong\HFhat(Y;\mathbb{C})$. The L-space equivalence follows immediately from equality of complex dimensions.
+\end{proof}
+
+\begin{corollary}[Knot homologies in rational homology three-spheres]\label{cor:knots-qhs3}
+For every knot $K$ in a closed connected oriented rational homology three-sphere $Y$, there is a noncanonical isomorphism of complex vector spaces
+\[
+  \KHI(Y,K) \;\cong\; \HFKhat(Y,K;\mathbb{C}).
+\]
+\end{corollary}
+
+\begin{proof}
+Let $Y(K)=(Y\setminus\interior(N(K)),\gamma)$ be the knot complement equipped with two oppositely oriented meridional sutures on $\partial N(K)$ \cite[Example~2.4]{Juh06}. By Poincar\'e--Lefschetz duality and the universal coefficient theorem,
+\[
+  H_2(Y\setminus\interior(N(K));\mathbb{Z})
+  \;\cong\; H^1(Y,K;\mathbb{Z})
+  \;\cong\; \Hom_{\mathbb{Z}}(H_1(Y,K;\mathbb{Z}),\mathbb{Z})
+  = 0,
+\]
+since the exact sequence $H_1(Y;\mathbb{Z})\to H_1(Y,K;\mathbb{Z})\to\widetilde{H}_0(K;\mathbb{Z})=0$ shows that $H_1(Y,K;\mathbb{Z})$ is a quotient of the finite group $H_1(Y;\mathbb{Z})$ and hence finite. By \cite[Definition~7.13]{KM10b}, $\KHI(Y,K)=\SHI(Y(K))$, while by \cite[Proposition~9.2]{Juh06} (and \cite[\S7.3]{AM25} with signs over $\mathbb{Z}$), $\HFKhat(Y,K;\mathbb{C})\cong\SFH(Y(K);\mathbb{C})$. Theorem~\ref{thm:main-sutured} now yields the claimed isomorphism.
+\end{proof}
+
+\begin{remark}[Scope, naturality, and obstructions beyond $H_2=0$]\label{rem:scope}
+The isomorphisms in Theorem~\ref{thm:main-sutured} and Corollaries~\ref{cor:qhs3}--\ref{cor:knots-qhs3} are noncanonical comparisons of complex vector spaces; we do not identify cobordism maps, module structures, or torsion in integral Heegaard Floer homology. Moreover, the vanishing hypothesis $H_2(M;\mathbb{Z})=0$ enters essentially at three points:
+\begin{enumerate}
+\item Attaching a boundary $1$-handle preserves absolute $H_2$ (for example, attaching a $1$-handle connecting the two boundary spheres of $S^2\times I$ yields punctured $S^1\times S^2$ with $H_2\cong\mathbb{Z}$), so multi-component link exteriors in rational homology three-spheres (which have $H_2\cong\mathbb{Z}^{|L|-1}$) do not reduce to $H_2=0$ by boundary $1$-handles.
+\item When $H_2(M;\mathbb{Z})\neq 0$, a vertical arc $a$ dual to a closed essential surface can have a null-homologous meridian in $M_a$. For example, let $M=(S^1\times S^2)(1)$ be obtained by removing an open $3$-ball meeting $S^1\times\{\mathrm{pt}\}$ in one trivial subarc with endpoints on opposite hemispheres of the equatorial suture, and let $a=(S^1\times\{\mathrm{pt}\})\cap M$; then $M_a$ is a solid torus whose banded twisted sutures $\Gamma_n$ consist of two sutures each meeting the meridian disk once, so every $(M_a,\Gamma_n)$ is a product sutured manifold of rank $1$ rather than exhibiting linear growth with slope $2=\dim_{\mathbb{C}}\HFhat(S^1\times S^2;\mathbb{C})$ (computed in the standard two-cancelling-bigons convention of \cite[Example~3.23]{AM25}).
+\item For $0$-surgery $S^3_0(K)$ on a knot $K\subset S^3$ (which has $b_1=1$), although Corollary~\ref{cor:qhs3} equates $\dim_{\mathbb{C}} I^\#(S^3_{p/q}(K);\mathbb{C})=\dim_{\mathbb{C}}\HFhat(S^3_{p/q}(K);\mathbb{C})$ for every nonzero slope $p/q\neq 0$, the nonzero-slope comparisons alone do not determine the ordering of the trivial and meridional $0$-surgery bundle ranks when $\nu^\#(K)=0$, which are $\{r_0(K),r_0(K)+2\}$ in some order (with $r_0(K)$ the smaller rank; see \cite[Theorem~1.13]{BS24} and \cite[Theorem~1.1, Definition~1.3, and Question~1.13]{LY25}).
+\end{enumerate}
+\end{remark}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{BLSY26}
+
+\bibitem[AM25]{AM25}
+M.~Abouzaid and C.~Manolescu,
+\emph{Canonical orientations in Heegaard Floer theory},
+arXiv:2510.20062, 2025.
+
+\bibitem[BLSY26]{BLSY26}
+J.~A. Baldwin, Z.~Li, S.~Sivek, and F.~Ye,
+\emph{A spectral sequence from knot Floer homology to instanton knot homology},
+arXiv:2612.26867, 2026.
+
+\bibitem[BS16]{BS16b}
+J.~A. Baldwin and S.~Sivek,
+\emph{Instanton Floer homology and contact structures},
+Selecta Math. (N.S.) \textbf{22} (2016), no.~2, 939--978 (arXiv:1405.3278).
+
+\bibitem[BS24]{BS24}
+J.~A. Baldwin and S.~Sivek,
+\emph{Framed instanton homology and concordance, II},
+arXiv:2206.11531v2, 2024.
+
+\bibitem[EO08]{EO08}
+T.~Etg\"u and B.~Ozbagci,
+\emph{On the relative Giroux correspondence},
+arXiv:0802.0810, 2008.
+
+\bibitem[HKM09]{HKM09}
+K.~Honda, W.~H. Kazez, and G.~Mati\'c,
+\emph{The contact invariant in sutured Floer homology},
+Invent. Math. \textbf{176} (2009), no.~3, 637--676 (arXiv:0705.2828).
+
+\bibitem[Jia26]{Jia26}
+H.~Jia,
+\emph{On the spectral sequence from sutured Floer homology to sutured instanton homology},
+hexagon:2612.04421v2, 2026.
+
+\bibitem[Juh06]{Juh06}
+A.~Juh\'asz,
+\emph{Holomorphic discs and sutured manifolds},
+Algebr. Geom. Topol. \textbf{6} (2006), 1429--1457 (arXiv:math/0601443).
+
+\bibitem[Juh08]{Juh08}
+A.~Juh\'asz,
+\emph{Floer homology and surface decompositions},
+Geom. Topol. \textbf{12} (2008), no.~1, 299--350 (arXiv:math/0609779).
+
+\bibitem[Juh16]{Juh16}
+A.~Juh\'asz,
+\emph{Cobordisms of sutured manifolds and the functoriality of link Floer homology},
+Adv. Math. \textbf{299} (2016), 940--1038 (arXiv:0910.4382).
+
+\bibitem[JZ20]{JZ20}
+A.~Juh\'asz and I.~Zemke,
+\emph{Contact handles, duality, and sutured Floer homology},
+Algebr. Geom. Topol. \textbf{20} (2020), no.~6, 3075--3152 (arXiv:1803.04401).
+
+\bibitem[KM10a]{KM10a}
+P.~B. Kronheimer and T.~S. Mrowka,
+\emph{Instanton Floer homology and the Alexander polynomial},
+Algebr. Geom. Topol. \textbf{10} (2010), no.~3, 1715--1738 (arXiv:0907.4639).
+
+\bibitem[KM10b]{KM10b}
+P.~B. Kronheimer and T.~S. Mrowka,
+\emph{Knots, sutures, and excision},
+J. Differential Geom. \textbf{84} (2010), no.~2, 301--364 (arXiv:0807.4891).
+
+\bibitem[KS06]{KS06}
+S.~Kallel and P.~Salvatore,
+\emph{Symmetric products of two dimensional complexes},
+arXiv:math/0510176, 2005.
+
+\bibitem[LY22]{LY22}
+Z.~Li and F.~Ye,
+\emph{Instanton Floer homology, sutures, and Heegaard diagrams},
+J. Topol. \textbf{15} (2022), no.~1, 39--107 (arXiv:2010.07836).
+
+\bibitem[LY24]{LY24}
+Z.~Li and F.~Ye,
+\emph{An enhanced Euler characteristic of sutured instanton homology},
+arXiv:2107.10490v2, 2024.
+
+\bibitem[LY25]{LY25}
+Z.~Li and F.~Ye,
+\emph{Instanton dimensions of knot surgeries over arbitrary fields},
+arXiv:2511.17877, 2025.
+
+\bibitem[OS04a]{OS04a}
+P.~Ozsv\'ath and Z.~Szab\'o,
+\emph{Holomorphic disks and topological invariants for closed three-manifolds},
+Ann. of Math. (2) \textbf{159} (2004), no.~3, 1027--1158 (arXiv:math/0101206).
+
+\bibitem[OS04b]{OS04}
+P.~Ozsv\'ath and Z.~Szab\'o,
+\emph{Holomorphic disks and knot invariants},
+Adv. Math. \textbf{186} (2004), no.~1, 58--116 (arXiv:math/0209056).
+
+\bibitem[OS11]{OS11}
+P.~Ozsv\'ath and Z.~Szab\'o,
+\emph{Knot Floer homology and rational surgeries},
+Algebr. Geom. Topol. \textbf{11} (2011), no.~1, 1--68 (arXiv:math/0504404).
+
+\bibitem[Per08]{Per08}
+T.~Perutz,
+\emph{Hamiltonian handleslides for Heegaard Floer homology},
+arXiv:0801.0564v2, 2008.
+
+\end{thebibliography}
+
+\end{document}
