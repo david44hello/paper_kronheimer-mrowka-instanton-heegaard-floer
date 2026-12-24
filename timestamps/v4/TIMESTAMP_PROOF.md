@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-24 18:21:06 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `ffb0dd9bb324c21ec22a587dee17a48ea7b8adbcf2fd9eda54ff3a7ab60990fc`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-24 18:20:59 UTC** (signed by DigiCert, serial `0xC168849408AB88B851613C0833236FBE`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-24 18:21 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #981465 at 2026-12-24 19:41:33 UTC** (block hash `00000000000000000000179a2d1d02e6c9ca0e9400369f1efb7e00ba7d653a11`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -21,8 +21,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `ffb0dd9bb324c21ec22a587dee17a48ea7b8adbcf2fd9eda54ff3a7ab60990fc`) at **`2026-12-24 18:20:59 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `kronheimer_mrowka_instanton_heegaard_floer_v4.pdf.tsr` certifies `kronheimer_mrowka_instanton_heegaard_floer_v4.pdf` (SHA-256 `dcc3c3b8819ed025696c3de31ebd18bb776139408eb162460b691c2ec15a800e`) at **`2026-12-24 18:20:59 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `ffb0dd9bb324c21ec22a587dee17a48ea7b8adbcf2fd9eda54ff3a7ab60990fc`) — **Pending Bitcoin confirmation — submitted 2026-12-24 18:21 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `kronheimer_mrowka_instanton_heegaard_floer_v4.pdf.ots` certifies `kronheimer_mrowka_instanton_heegaard_floer_v4.pdf` (SHA-256 `dcc3c3b8819ed025696c3de31ebd18bb776139408eb162460b691c2ec15a800e`) — **Pending Bitcoin confirmation — submitted 2026-12-24 18:21 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `ffb0dd9bb324c21ec22a587dee17a48ea7b8adbcf2fd9eda54ff3a7ab60990fc`) — **Confirmed in Bitcoin block #981465 at `2026-12-24 19:41:33 UTC`** (block `00000000000000000000179a2d1d02e6c9ca0e9400369f1efb7e00ba7d653a11`).
+- **OpenTimestamps (`.ots`):** `kronheimer_mrowka_instanton_heegaard_floer_v4.pdf.ots` certifies `kronheimer_mrowka_instanton_heegaard_floer_v4.pdf` (SHA-256 `dcc3c3b8819ed025696c3de31ebd18bb776139408eb162460b691c2ec15a800e`) — **Confirmed in Bitcoin block #981465 at `2026-12-24 19:41:33 UTC`** (block `00000000000000000000179a2d1d02e6c9ca0e9400369f1efb7e00ba7d653a11`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://doi.org/10.5281/zenodo.25609474
